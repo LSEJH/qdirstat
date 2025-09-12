@@ -245,6 +245,7 @@ bool FileInfo::checkMagicNumber() const
 }
 
 
+/* lsejh_fileinfo wrong
 FileSize FileInfo::size() const
 {
     FileSize sz = _isSparseFile ? _allocatedSize : _size;
@@ -254,7 +255,15 @@ FileSize FileInfo::size() const
 
     return sz;
 }
+*/
 
+FileSize FileInfo::size() const
+{
+    if ( isFile() && _links > 1 )
+        return _size / _links;  // For hard links, return logical size divided by link count
+    else
+        return _size;  // For all other cases, return logical size (_size, not _allocatedSize)
+}
 
 FileSize FileInfo::allocatedSize() const
 {

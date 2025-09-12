@@ -222,6 +222,7 @@ void FileDetailsView::showFileInfo( FileInfo * file )
 	suppressIfSameContent( _ui->fileSizeLabel, _ui->fileAllocatedLabel, _ui->fileAllocatedCaption );
 }
 
+//lsejh update to show rawAllocatedSize
 
 void FileDetailsView::setFileSizeLabel( FileSizeLabel * label,
 					FileInfo *	file )
@@ -249,6 +250,33 @@ void FileDetailsView::setFileSizeLabel( FileSizeLabel * label,
     }
 }
 
+/*
+void FileDetailsView::setFileSizeLabel( FileSizeLabel * label,
+					FileInfo *	file )
+{
+    CHECK_PTR( file );
+
+    QString text;
+
+    if ( file->links() > 1 )
+    {
+	label->setText( tr( "%1 / %2 Links" )
+			.arg( formatSize( file->rawAllocatedSize() ) )
+			.arg( file->links() ) );
+
+	if ( file->rawByteSize() >= 1024 ) // Not useful below 1 kB
+	{
+	    label->setContextText( tr( "%1 / %2 Links" )
+				   .arg( formatByteSize( file->rawAllocatedSize() ) )
+				   .arg( file->links() ) );
+	}
+    }
+    else
+    {
+	label->setValue( file->rawAllocatedSize() );
+    }
+}
+*/
 
 void FileDetailsView::setFileAllocatedLabel( FileSizeLabel * label,
 					     FileInfo *	     file )

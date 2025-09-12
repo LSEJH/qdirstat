@@ -300,6 +300,22 @@ namespace QDirStat
 	virtual QVariant data( const QModelIndex & index, int role ) const Q_DECL_OVERRIDE;
 
 	/**
+     * Return the text for the size for 'item'
+     **/
+    QVariant sizeColText( FileInfo * item ) const;
+
+    /**
+     * Return the text for the allocated size for 'item'
+     **/
+    QVariant allocatedSizeColText( FileInfo * item ) const;
+
+    /**
+     * Format a percentage value as string if it is non-negative.
+     * Return QVariant() if it is negative.
+     **/
+    QVariant formatPercent( float percent ) const;
+
+	/**
 	 * Return header data (in this case: column header texts) for the
 	 * specified section (column number).
 	 **/
@@ -485,17 +501,6 @@ namespace QDirStat
 	 * one) of a subtree.
 	 **/
 	int directChildrenCount( FileInfo * subtree ) const;
-
-	/**
-	 * Return the text for the size for 'item'
-	 **/
-	QVariant sizeColText( FileInfo * item ) const;
-
-	/**
-	 * Format a percentage value as string if it is non-negative.
-	 * Return QVariant() if it is negative.
-	 **/
-	QVariant formatPercent( float percent ) const;
 
 	/**
 	 * Start removing rows.
